@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>生升不息</title>
+    <!-- 添加CSS引用 -->
+    <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+    <div include-html="pages/partials/navbar.html"></div>
+    <script>
+        // 导入HTML的脚本
+        function includeHTML() {
+            const elements = document.querySelectorAll('[include-html]');
+            elements.forEach(el => {
+                const file = el.getAttribute('include-html');
+                fetch(file)
+                    .then(response => response.text())
+                    .then(text => {
+                        el.innerHTML = text;
+                        // 解析嵌套的include
+                        const scripts = el.querySelectorAll('script');
+                        scripts.forEach(script => {
+                            eval(script.innerHTML);
+                        });
+                    });
+            });
+        }
+        includeHTML();
+    </script>
+    <!-- 全屏背景层 -->
+    <div class="fullscreen-container"></div>
+    <!-- logo图片容器 -->
+    <div class="logo-container">
+        <img src="images/ssbx.png" alt="生升不息" class="logo-image">
+    </div>
+    
+    <!-- 内容层 -->
+    <div class="content-wrapper">
+        <p class="subtitle">乡村学子职涯导航三阶长效帮扶引领者</p>
+        <div class="btn-group">
+            <a href="pages/Student.html" class="btn btn-student">我是学生</a>
+            <a href="pages/Teacher.html" class="btn btn-teacher">我是教师</a>
+        </div>
+    </div>
+</body>
+</html>

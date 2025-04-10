@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>@ViewData["Title"]</title>
+    <!-- 添加CSS引用 -->
+    <link rel="stylesheet" href="/css/Teacher.css" />
+
+
+</head>
+<body>
+    <div include-html="partials/navbar.html"></div>
+    <!-- 全屏背景层 -->
+    <div class="fullscreen-container_2"></div>
+    
+    <!-- logo图片容器 -->
+    <div class="logo-container">
+        <img src="/images/ssbx.png" alt="生升不息" class="logo-image">
+        <p class="subtitle">乡村学子职涯导航三阶长效帮扶引领者</p>
+    </div>
+
+    <!-- 登录容器 -->
+    <!-- 添加js引用 -->
+    <script src="/js/teacher.js"></script>
+    <div class="login-container">
+        <h2>教师登录 <span class="register-link">注册</span></h2>
+        <div class="form-group">
+            <label>登录账号 Account</label>
+            <input type="text" placeholder="请输入登录账号" />
+        </div>
+        <div class="form-group">
+            <label>
+                登录密码 Password
+                <span class="forgot-password">忘记密码？</span>
+            </label>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="请输入登录密码" />
+                <img src="/images/eye_close.png" id="togglePassword" class="eye-icon" onclick="togglePassword()" />
+            </div>
+        </div>
+        <button class="login-button">登录</button>
+
+    </div>
+
+    
+
+</body>
+</html>
